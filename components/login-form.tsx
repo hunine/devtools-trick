@@ -14,9 +14,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Tooltip } from "@/components/ui/tooltip";
 import { type LoginFormData, LoginFormSchema } from "@/entities/user";
 
-export default function LoginForm() {
+interface LoginFormProps {
+  onSwitchToSignup: () => void;
+}
+
+export default function LoginForm({ onSwitchToSignup }: Readonly<LoginFormProps>) {
   const [hidePassword, setHidePassword] = useState(true);
   const form = useForm<LoginFormData>({
     resolver: zodResolver(LoginFormSchema),
@@ -71,7 +76,34 @@ export default function LoginForm() {
             name="password"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Password</FormLabel>
+                <div className="flex items-center gap-2">
+                  <FormLabel>Password</FormLabel>
+                  <Tooltip
+                    content={
+                      <div className="text-xs">
+                        <p className="font-medium mb-1">Password requirements:</p>
+                        <ul className="space-y-1">
+                          <li>• At least 6 characters long</li>
+                          <li>• Mix of letters, numbers recommended</li>
+                        </ul>
+                      </div>
+                    }
+                    side="top"
+                  >
+                    <svg
+                      className="h-4 w-4 text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-300"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                  </Tooltip>
+                </div>
                 <div className="relative">
                   <FormControl>
                     <Input
@@ -110,6 +142,19 @@ export default function LoginForm() {
           </Button>
         </form>
       </Form>
+
+      <div className="text-center">
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          Don't have an account?{" "}
+          <button
+            type="button"
+            onClick={onSwitchToSignup}
+            className="font-medium text-neutral-900 underline underline-offset-4 hover:text-neutral-700 dark:text-neutral-100 dark:hover:text-neutral-300"
+          >
+            Create one here
+          </button>
+        </p>
+      </div>
     </div>
   );
 }
